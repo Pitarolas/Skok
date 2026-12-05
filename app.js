@@ -302,7 +302,7 @@
   }
   function endHtml(v, host) {
     const r = v.result; const crew = r.winner === 'crew';
-    return `<div class="card ${crew ? 'hot' : 'bad'} center"><h1 style="font-size:44px">${crew ? 'Ekipa wygrywa' : 'Kret wygrywa'}</h1><p>${esc(r.reason)}</p>
+    return `<div class="card ${crew ? 'hot' : 'bad'} center"><h2 class="endtitle">${crew ? 'Ekipa wygrywa' : 'Kret wygrywa'}</h2><p>${esc(r.reason)}</p>
       <p>Łup w puli: <b>${r.pool} szt.</b>${crew ? ` · na osobę: <b>${String(r.share).replace('.', ',')} szt.</b>` : ''}</p></div>
       <div class="card"><h3>Role</h3><ul class="plain">${v.roles.map(x => `<li>${esc(x.name)} <span class="tag ${x.role === 'mole' ? 'red' : 'green'}" style="margin-left:auto">${x.role === 'mole' ? 'kret' : 'ekipa'}</span></li>`).join('')}</ul></div>
       ${v.finalTally ? `<div class="card"><h3>Głosy w finale</h3><ul class="plain">${v.finalTally.map(x => `<li>${esc(x.name)}<span style="margin-left:auto">${x.n}</span></li>`).join('')}</ul></div>` : ''}
@@ -328,7 +328,7 @@
       const mo = v.narada.motion;
       scr(`<div class="tablegrid"><div>${reportCard(v.report)}</div><div><h2>Narada</h2>${mo ? `<div class="card ${mo.closed ? '' : 'hot'}"><p>${esc(mo.by)} chce wyrzucić <b>${esc(mo.targetName)}</b>.</p>${mo.closed ? `<p><b>${esc(mo.outcome)}</b></p>` : `<p class="muted">Zagłosowało: ${mo.voted.length}</p>`}</div>` : ''}<p class="muted">Gotowych: ${v.narada.ready.length}</p>${statusList(v)}</div></div>`);
     },
-    final(v) { scr(`<div class="center"><h1>Kto jest kretem?</h1><p>Skarbiec otwarty. Każdy w tajemnicy wskazuje kreta na swoim telefonie.</p><p class="code">${(v.finalVoted || []).length} / ${v.players.filter(p => p.connected).length}</p></div>`); },
+    final(v) { scr(`<div class="center"><h1>Kto jest kretem?</h1><p>Skarbiec otwarty. Każdy w tajemnicy wskazuje kreta na swoim telefonie.</p><p class="code num">${(v.finalVoted || []).length} / ${v.players.filter(p => p.connected).length}</p></div>`); },
     end(v) { scr(`<div class="tablegrid"><div>${endHtml(v, true)}</div><div>${logCard(v)}</div></div>`); }
   };
   function statusList(v) { return `<div class="card"><h3>Ekipa</h3><ul class="plain">${v.players.map(p => `<li>${esc(p.name)}${p.boss ? ' <span class="tag amber">szef</span>' : ''}${p.ghost ? ` <span class="tag ${p.revealed === 'mole' ? 'red' : ''}">${p.revealed === 'mole' ? 'kret' : 'duch'}</span>` : ''}${!p.connected ? ' <span class="tag red">rozłączony</span>' : ''}</li>`).join('')}</ul></div>`; }

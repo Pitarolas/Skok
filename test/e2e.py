@@ -22,12 +22,13 @@ try:
         ctx.route('**/fonts.googleapis.com/**', lambda r: r.abort())
         T = ctx.new_page(); T.set_viewport_size({'width': 1280, 'height': 800})
         T.on('pageerror', lambda e: errors.append('T: ' + str(e)))
-        T.goto(BASE + '?local'); T.click('[data-ui=hostTable]'); time.sleep(0.5)
+        H = ctx.new_page(); H.set_viewport_size({'width': 390, 'height': 844}); H.goto(BASE + '?local'); time.sleep(0.8); shot(H, 'phone_home'); H.close()
+        T.goto(BASE + '?local'); time.sleep(0.5); shot(T, 'table_home'); T.click('[data-ui=hostTable]'); time.sleep(0.5)
         code = T.evaluate('window.__skok.view.code'); print('kod', code)
         names = ['Ola', 'Bartek', 'Kasia', 'Marek', 'Zosia']
         P = []
         for n in names:
-            pg = ctx.new_page(); pg.set_viewport_size({'width': 390, 'height': 844})
+            pg = ctx.new_page(); pg.set_viewport_size({'width': 360, 'height': 780})
             pg.on('pageerror', lambda e, n=n: errors.append(n + ': ' + str(e)))
             pg.goto(BASE + f'?local&r={code}'); pg.fill('#jname', n); pg.click('[data-ui=join]'); P.append(pg)
         time.sleep(1.5)
