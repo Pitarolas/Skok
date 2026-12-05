@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2228">
+<title>Skok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="bar" hidden>
+    <div class="panels" id="panels" aria-label="Zabezpieczenia"></div>
+    <div class="barrow">
+      <div class="alarm" id="alarm" aria-label="Alarm"></div>
+      <div class="loot" id="loot"></div>
+      <div class="clock" id="clock" aria-live="off"></div>
+    </div>
+  </header>
+  <main id="screen"><p class="muted center pad">Ładowanie…</p></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="hostbar" hidden><button class="ghostbtn" id="forceBtn" type="button">Nie czekaj na resztę</button><button class="ghostbtn" id="rulesBtn2" type="button">Zasady</button></div>
+</div>
+<dialog id="rules">
+  <h2>Zasady w skrócie</h2>
+  <p>Ekipa włamuje się do skarbca pod hotelem w Sopocie. Każde zabezpieczenie to jedna runda. Wśród was jest <b>kret</b>, wtyka ochrony.</p>
+  <h3>Runda</h3>
+  <ol>
+    <li><b>Plan.</b> Szef wybiera skład i trasę. Cicha: trudniej, ale porażka to tylko alarm +1. Głośna: łatwiej, ale zawsze alarm +1, a porażka +2.</li>
+    <li><b>Głosowanie.</b> Plan przechodzi, gdy więcej niż połowa jest za. Trzy odrzucenia z rzędu: alarm +1.</li>
+    <li><b>Akcja.</b> Skład gra minigrę. Każdy widzi tylko część rozwiązania – rozmawiajcie! Reszta siedzi w furgonetce i może wysłać jedną wiadomość.</li>
+    <li><b>Narada.</b> Raport ochrony, rozmowa i ewentualny wniosek o wyrzucenie gracza (najwyżej 2 razy w grze).</li>
+  </ol>
+  <h3>Kret</h3>
+  <p>Zna część odpowiedzi i ma żetony sabotażu. Sabotaż przekłamuje informację na telefonie <b>innego</b> gracza. Minigry są trudne, więc nie każda porażka to sabotaż.</p>
+  <h3>Koniec</h3>
+  <p>Ekipa wygrywa, gdy otworzy skarbiec (3 zaliczone zabezpieczenia) <b>i</b> wskaże kreta w finałowym głosowaniu. Kret wygrywa przy 3 porażkach, maksymalnym alarmie albo gdy nie zostanie wskazany.</p>
+  <form method="dialog"><button class="btn">Zamknij</button></form>
+</dialog>
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="questions.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
